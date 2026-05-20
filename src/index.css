@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #fdfaf5;
+}
+
+body {
+  @apply bg-cream-50 text-coffee-700 font-sans;
+}
+
+::selection {
+  background: #c45a3a;
+  color: #fdfaf5;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-coffee-600 px-6 py-3 font-medium text-cream-50 shadow-[0_8px_24px_-12px_rgba(63,42,23,0.7)] transition hover:bg-coffee-700 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-full border border-coffee-300 px-6 py-3 font-medium text-coffee-600 transition hover:bg-coffee-600 hover:text-cream-50;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-terra-500;
+  }
+  .heading {
+    @apply font-display text-4xl font-medium leading-tight text-coffee-700 md:text-5xl lg:text-6xl;
+  }
+  .subheading {
+    @apply text-lg leading-relaxed text-coffee-500 md:text-xl;
+  }
+  .card-soft {
+    @apply rounded-3xl border border-coffee-100/70 bg-cream-100/60 backdrop-blur-sm;
+  }
+  .input-soft {
+    @apply w-full rounded-2xl border border-coffee-200 bg-cream-50 px-4 py-3 text-coffee-700 placeholder:text-coffee-200/90 outline-none transition focus:border-coffee-400 focus:bg-white;
+  }
+  .nav-link {
+    @apply text-sm font-medium text-coffee-600 transition hover:text-terra-500;
+  }
+  .nav-link-active {
+    @apply text-terra-500;
+  }
+  .price-dots {
+    background-image: radial-gradient(circle, #c8a878 1px, transparent 1.5px);
+    background-size: 8px 100%;
+    background-position: left center;
+    background-repeat: repeat-x;
+  }
+}
