@@ -2,8 +2,13 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiX } from 'react-icons/fi';
 import { gallery } from '../data/site.js';
+import usePageMeta from '../lib/usePageMeta.js';
 
 export default function Gallery() {
+  usePageMeta({
+    title: 'Gallery',
+    description: 'A look around Mlima Café — morning light, weekend energy, and the things we make every day.',
+  });
   const [active, setActive] = useState(null);
 
   return (
@@ -15,11 +20,12 @@ export default function Gallery() {
       </div>
 
       <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-        {gallery.map((src, i) => (
+        {gallery.map((img, i) => (
           <motion.button
             type="button"
-            key={src}
-            onClick={() => setActive(src)}
+            key={img.src}
+            onClick={() => setActive(img)}
+            aria-label={`View larger: ${img.alt}`}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
@@ -27,8 +33,8 @@ export default function Gallery() {
             className={`group relative overflow-hidden rounded-2xl ${i % 5 === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}
           >
             <img
-              src={src}
-              alt=""
+              src={img.src}
+              alt={img.alt}
               loading="lazy"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]"
             />
@@ -54,9 +60,9 @@ export default function Gallery() {
               <FiX />
             </button>
             <motion.img
-              key={active}
-              src={active}
-              alt=""
+              key={active.src}
+              src={active.src}
+              alt={active.alt}
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}

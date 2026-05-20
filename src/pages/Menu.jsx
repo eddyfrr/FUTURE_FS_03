@@ -1,7 +1,12 @@
 import { motion } from 'framer-motion';
 import { menuSections } from '../data/site.js';
+import usePageMeta from '../lib/usePageMeta.js';
 
 export default function Menu() {
+  usePageMeta({
+    title: 'Menu',
+    description: 'Espresso bar, all-day brunch, kitchen plates and pastries. Mlima Café — Masaki, Dar es Salaam.',
+  });
   return (
     <section className="container-x py-16 md:py-24">
       <div className="max-w-2xl">

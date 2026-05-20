@@ -74,4 +74,4 @@ The site is a static React build — deploy `dist/` to Vercel, Netlify, Cloudfla
 
 ## Author
 
-**Edmund Wegasira** — Full Stack Web Development Intern @ Future Interns
+**Edmund Rwegasira** — Full Stack Web Development Intern @ Future Interns

@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiClock, FiMapPin, FiStar } from 'react-icons/fi';
-import { business, featured, heroImage, testimonials, values } from '../data/site.js';
+import { business, featured, heroImage, testimonials, values, getOpenStatus } from '../data/site.js';
+import usePageMeta from '../lib/usePageMeta.js';
 
 export default function Home() {
+  usePageMeta({
+    title: 'Home',
+    description: `${business.name} — slow-brewed single-origin coffee, all-day brunch and Friday acoustic nights in Masaki, Dar es Salaam.`,
+  });
   return (
     <>
       <Hero />
@@ -16,14 +21,22 @@ export default function Home() {
 }
 
 function Hero() {
+  const status = getOpenStatus();
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
-        <img src={heroImage} alt="" className="h-full w-full object-cover" loading="eager" />
-        <div className="absolute inset-0 bg-gradient-to-b from-coffee-700/60 via-coffee-700/35 to-cream-50" />
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-coffee-800/70 via-coffee-700/45 to-cream-50" />
       </div>
 
-      <div className="container-x flex min-h-[88vh] flex-col justify-center pb-24 pt-20 text-cream-50">
+      <div className="container-x flex min-h-[92vh] flex-col justify-center pb-24 pt-24 text-cream-50">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -33,7 +46,7 @@ function Hero() {
           <span className="inline-flex items-center gap-2 rounded-full border border-cream-50/30 bg-cream-50/10 px-4 py-1.5 text-xs uppercase tracking-[0.25em] backdrop-blur">
             <FiMapPin /> Masaki, Dar es Salaam
           </span>
-          <h1 className="mt-6 font-display text-5xl font-medium leading-[1.05] md:text-7xl">
+          <h1 className="mt-6 font-display text-[2.6rem] font-medium leading-[1.05] md:text-7xl">
             A quiet corner for <span className="italic text-cream-200">good coffee</span> and slow mornings.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream-100 md:text-xl">
@@ -49,8 +62,11 @@ function Hero() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream-100/90">
-            <span className="inline-flex items-center gap-2"><FiClock /> Open today · 07:00 – 20:00</span>
-            <span className="inline-flex items-center gap-2"><FiStar /> 4.8 · Google reviews</span>
+            <span className="inline-flex items-center gap-2">
+              <span className={`h-2 w-2 rounded-full ${status.open ? 'bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)]' : 'bg-terra-400'}`} aria-hidden="true" />
+              <FiClock aria-hidden="true" /> {status.label}
+            </span>
+            <span className="inline-flex items-center gap-2"><FiStar aria-hidden="true" /> 4.8 · Google reviews</span>
           </div>
         </motion.div>
       </div>
@@ -82,7 +98,7 @@ function Featured() {
             <div className="aspect-[4/3] overflow-hidden">
               <img
                 src={f.image}
-                alt={f.title}
+                alt={f.alt}
                 loading="lazy"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
               />
