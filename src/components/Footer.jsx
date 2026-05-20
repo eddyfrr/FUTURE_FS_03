@@ -54,7 +54,7 @@ export default function Footer() {
       <div className="border-t border-coffee-100">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-coffee-400 md:flex-row">
           <div>© {new Date().getFullYear()} {business.name}. All rights reserved.</div>
-          <div>FUTURE_FS_03 · Built by Edmund Wegasira</div>
+          <div>FUTURE_FS_03 · Built by Edmund Rwegasira</div>
         </div>
       </div>
     </footer>

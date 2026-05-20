@@ -1,6 +1,6 @@
 # Mlima Café — Website Pitch
 
-**Prepared by:** Edmund Wegasira
+**Prepared by:** Edmund Rwegasira
 **For:** Mlima Café (Masaki, Dar es Salaam)
 **Submitted under:** Future Interns · FUTURE_FS_03
 

@@ -1,8 +1,13 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { values, business } from '../data/site.js';
+import usePageMeta from '../lib/usePageMeta.js';
 
 export default function About() {
+  usePageMeta({
+    title: 'About',
+    description: 'Mlima Café started as a roastery in 2022 and grew into a neighbourhood spot in Masaki. Beans from Mbeya and Kilimanjaro, roasted on Mondays.',
+  });
   return (
     <>
       <section className="container-x py-16 md:py-24">
@@ -34,7 +39,7 @@ export default function About() {
             className="relative"
           >
             <img
-              src="https://images.unsplash.com/photo-1559496417-e7f25cb247cd?auto=format&fit=crop&w=900&q=80"
+              src="https://images.unsplash.com/photo-1572119865084-43c285814d63?auto=format&fit=crop&w=1200&q=80"
               alt="A barista pulling an espresso shot"
               className="aspect-[4/5] w-full rounded-3xl object-cover"
               loading="lazy"
